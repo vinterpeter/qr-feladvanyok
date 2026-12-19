@@ -1,0 +1,18 @@
+#!/bin/sh
+# Helyi pre-push hook (terv 7.): a pusholt commitokat és annotált tageket a tartalom-őrrel
+# nézi (szerzők, üzenetek, minden módosított fájl útvonala és teljes tartalma, helyi
+# tiltólista – ez utóbbi kötelező). Telepítés: git config core.hooksPath scripts/hooks
+# (az `npm install` prepare-szkriptje teszi).
+set -eu
+tavoli="$1"   # a remote neve (vagy URL-je); csak az ő követő ágai számítanak már kint lévőnek
+gyoker=$(git rev-parse --show-toplevel)
+or="$gyoker/scripts/ellenoriz-tartalom.mjs"
+
+while read -r helyi_ref helyi_sha tavoli_ref tavoli_sha; do
+  case "$helyi_sha" in *[!0]*) ;; *) continue ;; esac   # ref törlése: nincs mit nézni
+  case "$tavoli_sha" in
+    *[!0]*) node "$or" --gyoker "$gyoker" --hook --git "$helyi_sha" --not "$tavoli_sha" --remotes="$tavoli" || exit 1 ;;
+    *)      node "$or" --gyoker "$gyoker" --hook --git "$helyi_sha" --not --remotes="$tavoli" || exit 1 ;;
+  esac
+done
+exit 0

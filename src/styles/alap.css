@@ -1,0 +1,158 @@
+@import './tokenek.css';
+
+/* ── Alap és gesztusvédelem (terv 6., KH11) ─────────────────────────────── */
+html {
+  touch-action: manipulation; /* dupla koppintásos nagyítás ellen */
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overscroll-behavior: none;
+  background: var(--szin-hatter);
+  color: var(--szin-szoveg);
+  font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+html.feladvanyoldal body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* ── Keret: álló helyzetben fejléc / játéktér / gombsor egymás alatt ────── */
+.keret {
+  height: var(--nezet-magassag, 100dvh);
+  display: grid;
+  grid-template-areas: 'fejlec' 'palya' 'gombsor';
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(0px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(0px, env(safe-area-inset-left));
+}
+/* Fekvő helyzetben a gombsor a játéktér mellett. */
+@media (orientation: landscape) {
+  .keret {
+    grid-template-areas: 'fejlec fejlec' 'palya gombsor';
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .gombsor { flex-direction: column; justify-content: flex-end; padding-inline: 0 24px; }
+  .gombsor:empty { display: none; }
+}
+
+.fejlec {
+  grid-area: fejlec;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 24px;
+}
+.utasitas {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.palya {
+  grid-area: palya;
+  position: relative;
+  min-height: 0;
+  margin-inline: 24px; /* a Safari széli vissza-mozdulata ellen (B6) */
+}
+.jatekter {
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--szin-jatekter);
+  border: 3px solid var(--szin-keret);
+  border-radius: 16px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+.jatekter.zarolt { pointer-events: none; }
+
+.gombsor {
+  grid-area: gombsor;
+  display: flex;
+  justify-content: flex-start; /* „Újra” a játéktér alatt balra */
+  gap: 12px;
+  padding-inline: 24px;
+}
+
+/* ── Gombok: felirat és ikon, ≥ 48×48 (KH12) ───────────────────────────── */
+.gomb {
+  min-width: 48px;
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--szin-gomb-szoveg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  flex: none;
+}
+.gomb:focus-visible { outline: 4px solid var(--szin-fokusz); outline-offset: 3px; }
+.gomb .ikon { width: 28px; height: 28px; flex: none; }
+.gomb-uj { background: var(--szin-gomb-uj); }
+.gomb-ujra { background: var(--szin-gomb-ujra); border-radius: 28px; }
+.gomb-hang { background: var(--szin-gomb-hang); }
+
+/* ── Jutalom (megoldás után, a pálya fölött; nem fogja el az érintést) ───── */
+.jutalom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 16px;
+  pointer-events: none;
+}
+.jutalom-tabla {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--szin-jutalom-hatter);
+  color: var(--szin-jutalom-szoveg);
+  font-size: 36px;
+  font-weight: 800;
+}
+.jutalom-tabla .ikon { width: 44px; height: 44px; fill: currentColor; }
+.jutalom-tabla.indul { animation: jutalom-be 900ms cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes jutalom-be {
+  from { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Mozgáscsökkentés (B5): csak ≤ 200 ms áttűnés, a jutalom állókép ────── */
+@media (prefers-reduced-motion: reduce) {
+  .jutalom-tabla.indul { animation: jutalom-attunes 200ms linear both; }
+  @keyframes jutalom-attunes { from { opacity: 0; } to { opacity: 1; } }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "qr-feladvanyok",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath scripts/hooks || true",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:tartalom": "node scripts/ellenoriz-tartalom.mjs",
+    "test": "vitest run",
+    "test:lassu": "vitest run --config vitest.lassu.config.ts",
+    "build:proba": "vite build --config vite.proba.config.ts",
+    "test:e2e": "playwright test",
+    "test:all": "bash scripts/teszt-mind.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

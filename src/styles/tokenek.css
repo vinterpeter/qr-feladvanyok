@@ -1,0 +1,17 @@
+/*
+ * Színtokenek egy helyen (terv 6., KH12). A fő szín/háttér párok kontrasztját
+ * a tests/unit/kontraszt.test.ts számolja (≥ 4,5:1).
+ */
+:root {
+  --szin-hatter: #fff8e7;
+  --szin-jatekter: #ffffff;
+  --szin-szoveg: #1f2430;
+  --szin-keret: #5b6472;
+  --szin-fokusz: #1b4f9c;
+  --szin-gomb-szoveg: #ffffff;
+  --szin-gomb-uj: #1e6b34;
+  --szin-gomb-ujra: #9a3d00;
+  --szin-gomb-hang: #1b4f9c;
+  --szin-jutalom-szoveg: #ffffff;
+  --szin-jutalom-hatter: #6b2a8f;
+}

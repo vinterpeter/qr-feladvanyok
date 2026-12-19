@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-proba/
+bizonyitekok/
+playwright-report/
+test-results/
+.helyi-tiltott-szavak.txt
+.DS_Store
+.claude/
