@@ -6,7 +6,6 @@ import {
   type Ellenorzes,
   type GeneraloForras,
 } from '../../src/core/general';
-import { probaFeladvany } from '../proba/proba-feladvany';
 
 /** Sorszámozott pályákat adó álgenerátor: a k-adik próbára a `minta(k)` dönt. */
 function alGenerator(
@@ -40,6 +39,27 @@ function alGenerator(
 }
 
 const allora = () => 0;
+
+/**
+ * Felület nélküli álgenerátor a tulajdonságteszthez: három kocka; elfogadható, ha az
+ * összeg 8–12 és nem három egyforma. A „megoldás” az összeg, a visszajátszás újraszámolja.
+ */
+const kockaForras: GeneraloForras<{ dobas: number[] }> = {
+  id: 'kocka',
+  general: (v) => ({ dobas: [v.egesz(1, 6), v.egesz(1, 6), v.egesz(1, 6)] }),
+  ellenoriz(p) {
+    const osszeg = p.dobas.reduce((a, b) => a + b, 0);
+    return {
+      megoldhato: true,
+      korlatonBelul: osszeg >= 8 && osszeg <= 12,
+      kezdetbenMegoldott: new Set(p.dobas).size === 1,
+      meroszamok: { osszeg },
+      megoldas: osszeg,
+    };
+  },
+  visszajatszik: (p, m) => m === p.dobas.reduce((a, b) => a + b, 0),
+  ujjlenyomat: (p) => p.dobas.join('-'),
+};
 
 describe('general – ellenőrzött generálás szerződése (terv 4.)', () => {
   it('az első megfelelő pályát adja, és mindet a megoldóval ellenőrzi', () => {
@@ -122,8 +142,8 @@ describe('general – ellenőrzött generálás szerződése (terv 4.)', () => {
   });
 
   it('egyetlen PRNG-folyamból dolgozik: azonos mag → azonos pálya', () => {
-    const a = ellenorzottGeneralas(probaFeladvany, new Vel(424242), {});
-    const b = ellenorzottGeneralas(probaFeladvany, new Vel(424242), {});
+    const a = ellenorzottGeneralas(kockaForras, new Vel(424242), {});
+    const b = ellenorzottGeneralas(kockaForras, new Vel(424242), {});
     expect(a.ujjlenyomat).toBe(b.ujjlenyomat);
     expect(a.palya).toEqual(b.palya);
   });
@@ -134,14 +154,14 @@ describe('general – ellenőrzött generálás szerződése (terv 4.)', () => {
     expect(e.idoMs).toBe(7);
   });
 
-  it('tulajdonságteszt a próba-feladványon: 1000 pálya, mind megfelel, elfogadási arány ≥ 5 %', () => {
+  it('tulajdonságteszt egy álgenerátoron: 1000 pálya, mind megfelel, elfogadási arány ≥ 5 %', () => {
     const magok = Array.from({ length: 1000 }, (_, i) => 1_000_003 * i + 17);
     for (const mag of magok) {
-      const e = ellenorzottGeneralas(probaFeladvany, new Vel(mag >>> 0), {});
-      const ell = probaFeladvany.ellenoriz(e.palya);
+      const e = ellenorzottGeneralas(kockaForras, new Vel(mag >>> 0), {});
+      const ell = kockaForras.ellenoriz(e.palya);
       expect(ell.megoldhato && ell.korlatonBelul && !ell.kezdetbenMegoldott).toBe(true);
     }
-    const m = elfogadasiArany(probaFeladvany, magok.map((m) => m >>> 0));
+    const m = elfogadasiArany(kockaForras, magok.map((m) => m >>> 0));
     expect(m.proba).toBeGreaterThanOrEqual(1000);
     expect(m.arany).toBeGreaterThanOrEqual(0.05);
   });

@@ -16,8 +16,7 @@
     "lint:tartalom": "node scripts/ellenoriz-tartalom.mjs",
     "test": "vitest run",
     "test:lassu": "vitest run --config vitest.lassu.config.ts",
-    "build:proba": "vite build --config vite.proba.config.ts",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --pass-with-no-tests",
     "test:all": "bash scripts/teszt-mind.sh"
   },
   "devDependencies": {

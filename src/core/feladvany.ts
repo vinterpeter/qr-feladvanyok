@@ -41,8 +41,7 @@ export interface Vezerlo {
 }
 
 export interface Feladvany<P> extends GeneraloForras<P> {
-  /** A 'proba' csak a tesztben használt próba-feladványé. */
-  id: FeladvanyId | 'proba';
+  id: FeladvanyId;
   nev: string;
   /** A kártyaikon (Twemoji SVG) neve a public/ alatt; a főoldal és a nyomtatóoldal használja. */
   ikon: string;

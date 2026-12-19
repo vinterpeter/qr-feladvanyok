@@ -72,6 +72,7 @@ export interface Betoltes {
   ut?: string;
 }
 
+
 export async function betolt(page: Page, { mag = 1234, hang = 'hu', ut = '' }: Betoltes = {}) {
   await page.addInitScript(alHang, hang);
   if (mag !== null) {
@@ -83,30 +84,8 @@ export async function betolt(page: Page, { mag = 1234, hang = 'hu', ut = '' }: B
   await expect(page.locator('[data-jatekter]')).toBeVisible();
 }
 
-export interface QrfKiadas {
-  mag: number;
-  tipus: string;
-  palya: { lampak: boolean[] };
-  megoldas: number[];
-  ujjlenyomat: string;
-  generalasok: number;
-  elozmeny: string[];
-}
-
-export const kiadas = (page: Page) =>
-  page.evaluate(() => (window as unknown as { __QRF__: unknown }).__QRF__) as Promise<QrfKiadas>;
-
-export const allapot = (page: Page) => page.locator('.proba-racs').getAttribute('data-allapot');
-
-/** Koppintás egy lámpára; `zarolt` esetén a hozzáférhetőség-várakozás nélkül (a zárolt játéktér nem fogad érintést). */
-export async function koppint(page: Page, i: number, zarolt = false) {
-  await page.locator(`.proba-lampa[data-i="${i}"]`).tap(zarolt ? { force: true } : {});
-}
-
-export async function megold(page: Page) {
-  const { megoldas } = await kiadas(page);
-  for (const i of megoldas) await koppint(page, i);
-}
+export const kiadas = <T>(page: Page) =>
+  page.evaluate(() => (window as unknown as { __QRF__: unknown }).__QRF__) as Promise<T>;
 
 export const ALLO = { width: 744, height: 1000 };
 export const FEKVO = { width: 1133, height: 640 };

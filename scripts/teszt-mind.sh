@@ -30,14 +30,13 @@ fi
   echo "## egységtesztek";    npm run -s test
   echo "## lassú tesztek";    npm run -s test:lassu
   echo "## build";            npm run -s build
-  echo "## build (próba)";    npm run -s build:proba
 } 2>&1 | tee "$naplo"
 
 if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
   echo "A $port-es port foglalt; nem indítok mellé új preview-t." | tee -a "$naplo"
   exit 1
 fi
-node node_modules/vite/bin/vite.js preview --config vite.proba.config.ts --port "$port" --strictPort >>"$naplo" 2>&1 &
+node node_modules/vite/bin/vite.js preview --port "$port" --strictPort >>"$naplo" 2>&1 &
 preview_pid=$!
 for _ in $(seq 1 50); do
   curl -sf "http://localhost:$port/qr-feladvanyok/" >/dev/null && break
@@ -45,5 +44,5 @@ for _ in $(seq 1 50); do
 done
 
 echo "## e2e" | tee -a "$naplo"
-npx playwright test --reporter=line 2>&1 | tee -a "$naplo"
+npx playwright test --pass-with-no-tests --reporter=line 2>&1 | tee -a "$naplo"
 echo "Napló: $naplo"

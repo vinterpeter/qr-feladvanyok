@@ -27,7 +27,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npm run build:proba && npx vite preview --config vite.proba.config.ts',
+      command: 'npm run build && npx vite preview --port 4318 --strictPort',
       url: 'http://localhost:4318/qr-feladvanyok/',
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
