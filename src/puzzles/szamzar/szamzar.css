@@ -1,0 +1,147 @@
+/*
+ * Számzár. Minden méret em-ben, az em a játéktér méretéből (container query
+ * egység) jön, így álló és fekvő helyzetben is görgetés nélkül elfér (KH10).
+ * Érintési célok legalább 48×48 px (KH12).
+ */
+.zar-doboz {
+  font-size: min(3.6cqw, 5.4cqh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.zar { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+/* Kengyel: vastag ív a test fölött; nyitáskor felcsúszik. */
+.zar-kengyel {
+  width: 9em;
+  height: 3em;
+  margin-bottom: -0.4em;
+  border: 1.1em solid #6b7280;
+  border-bottom: 0;
+  border-radius: 4.5em 4.5em 0 0;
+  transition: transform 500ms cubic-bezier(.3, 1.6, .5, 1);
+}
+.zar[data-allapot='nyitva'] .zar-kengyel { transform: translateY(-1.2em); }
+
+.zar-test {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.6em;
+  border-radius: 0.8em;
+  background: #f0b429;
+  border: 0.18em solid #8a5a00;
+}
+
+.zar-oszlop {
+  width: 7.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4em;
+}
+
+/* Nyom: tárgyak ötösével, vagy összeadás. */
+.zar-nyom {
+  height: 3.4em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  border-radius: 0.5em;
+  background: #fffdf5;
+  border: 0.1em solid #8a5a00;
+}
+.zar-nyom-sor { display: flex; gap: 0.12em; }
+.zar-targy { width: 1.3em; height: 1.3em; display: block; }
+.zar-osszeg { font-size: 1.5em; font-weight: 800; color: #1f2430; white-space: nowrap; }
+
+.zar-tarcsa {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 0.6em;
+  background: #ffffff;
+  border: 0.15em solid #5b6472;
+  overflow: hidden;
+}
+.zar-tarcsa[data-helyes='1'] { border-color: #1e6b34; box-shadow: 0 0 0 0.15em #1e6b34; }
+
+.zar-forgat {
+  height: max(48px, 1.6em);
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  font-size: inherit;
+  background: #1b4f9c;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.zar-forgat:active { background: #143b75; }
+.zar-forgat:focus-visible { outline: 4px solid var(--szin-fokusz); outline-offset: -4px; }
+.zar-nyil { width: 1.5em; height: 1.5em; }
+
+.zar-ablak {
+  position: relative;
+  height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zar-jegy { font-size: 1.9em; font-weight: 800; color: #1f2430; font-variant-numeric: tabular-nums; }
+.zar-pipa {
+  position: absolute;
+  right: 0.25em;
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  margin-top: -0.5em;
+  color: #1e6b34;
+  visibility: hidden;
+}
+.zar-tarcsa[data-helyes='1'] .zar-pipa { visibility: visible; }
+
+.zar-nyitas {
+  background: #6b2a8f;
+  font-size: max(22px, 0.85em);
+  min-height: max(56px, 1.7em);
+  padding-inline: 1.2em;
+}
+
+/* Rossz próba: rázkódás (mozgáscsökkentésnél csak piros áttűnés, B5). */
+.zar.razkodik { animation: zar-razkodas 450ms ease-in-out; }
+@keyframes zar-razkodas {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-0.5em) rotate(-3deg); }
+  35% { transform: translateX(0.5em) rotate(3deg); }
+  55% { transform: translateX(-0.35em) rotate(-2deg); }
+  75% { transform: translateX(0.25em) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zar-kengyel { transition: opacity 200ms linear; }
+  .zar[data-allapot='nyitva'] .zar-kengyel { transform: none; opacity: 0.35; }
+  .zar.razkodik { animation: zar-villanas 200ms linear; }
+  @keyframes zar-villanas {
+    from { filter: none; }
+    50% { filter: sepia(1) saturate(4) hue-rotate(-40deg); }
+    to { filter: none; }
+  }
+}
+
+/* Álló helyzetben bőven van hely függőlegesen: nagyobb nyom és tárcsa. */
+@container (aspect-ratio < 1) {
+  .zar-doboz { gap: 0.9em; }
+  .zar-nyom { height: 4.6em; }
+  .zar-targy { width: 1.4em; height: 1.4em; }
+  .zar-forgat { height: 2.6em; }
+  .zar-ablak { height: 3.2em; }
+  .zar-jegy { font-size: 2.6em; }
+  .zar-osszeg { font-size: 1.9em; }
+}

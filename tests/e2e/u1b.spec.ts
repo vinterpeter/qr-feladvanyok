@@ -1,14 +1,14 @@
 /**
  * U1b: főoldal, címek, 404-átirányítás, tároló, licencoldal, hálózat és CSP a fő
  * build preview-ján (TC-FO, TC-CIM, TC-HALO, TC-LIC, TC-ISM részben). A
- * feladványoldalak itt még a „készül” lapot mutatják; a játékos esetek az U2–U5-ben jönnek.
+ * be nem kötött feladványok a „készül” lapot mutatják; a számzár játékos esetei a
+ * `szamzar*.spec.ts`-ben vannak.
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './segedek';
 
 const BASE = '/qr-feladvanyok/';
 const TIPUSOK = ['robot', 'aramkor', 'vezetek', 'labirintus', 'kabel', 'fenysugar', 'szamzar', 'szokitalalo'];
-const ELKESZULT_LAPOK = TIPUSOK.filter((t) => t !== 'szamzar'); // a számzár külön ágon készül
 
 /** CSP-sértések és nem saját eredetű kérések gyűjtése. */
 /**
@@ -126,7 +126,7 @@ test.describe('címek (TC-CIM)', () => {
     page.on('response', (r) => {
       if (r.status() >= 400) rossz.push(`${r.status()} ${r.url()}`);
     });
-    for (const t of [...ELKESZULT_LAPOK, 'meglepetes']) {
+    for (const t of [...TIPUSOK, 'meglepetes']) {
       const v = await page.goto(`${BASE}${t}/`);
       expect(v?.status(), t).toBe(200);
       await expect(page).toHaveURL(`${BASE}${t}/`);
@@ -246,7 +246,7 @@ test.describe('tároló és hálózat (TC-ISM, TC-HALO)', () => {
 
   test('HALO-01, 03, ISM-04: minden oldal csak saját eredet, nincs süti, nincs más tároló', async ({ page, context }) => {
     const f = await figyel(page);
-    for (const t of ['', 'nyomtatas/', 'licencek/', ...ELKESZULT_LAPOK.map((x) => `${x}/`), 'meglepetes/']) {
+    for (const t of ['', 'nyomtatas/', 'licencek/', ...TIPUSOK.map((x) => `${x}/`), 'meglepetes/']) {
       await page.goto(`${BASE}${t}`);
       const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
       expect(csp, t).toContain("connect-src 'none'");

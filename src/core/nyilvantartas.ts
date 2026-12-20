@@ -10,6 +10,7 @@
 import { FELADVANY_IDK, type Feladvany, type FeladvanyId } from './feladvany';
 import { feladvanyId } from './tarolo';
 import type { Vel } from './vel';
+import { szamzar } from '../puzzles/szamzar/index';
 
 export const NEVEK: Readonly<Record<FeladvanyId, string>> = {
   robot: 'Robotprogramozás',
@@ -29,7 +30,7 @@ export const NYILVANTARTAS: Readonly<Record<FeladvanyId, Feladvany<unknown> | nu
   labirintus: null,
   kabel: null,
   fenysugar: null,
-  szamzar: null, // az U2a számzár-ága köti be
+  szamzar,
   szokitalalo: null,
 };
 
