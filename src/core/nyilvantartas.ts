@@ -11,6 +11,13 @@ import { FELADVANY_IDK, type Feladvany, type FeladvanyId } from './feladvany';
 import { feladvanyId } from './tarolo';
 import type { Vel } from './vel';
 import { szamzar } from '../puzzles/szamzar/index';
+import { robot } from '../puzzles/robot/index';
+import { aramkor } from '../puzzles/aramkor/index';
+import { vezetek } from '../puzzles/vezetek/index';
+import { labirintus } from '../puzzles/labirintus/index';
+import { kabel } from '../puzzles/kabel/index';
+import { fenysugar } from '../puzzles/fenysugar/index';
+import { szokitalalo } from '../puzzles/szokitalalo/index';
 
 export const NEVEK: Readonly<Record<FeladvanyId, string>> = {
   robot: 'Robotprogramozás',
@@ -24,14 +31,14 @@ export const NEVEK: Readonly<Record<FeladvanyId, string>> = {
 };
 
 export const NYILVANTARTAS: Readonly<Record<FeladvanyId, Feladvany<unknown> | null>> = {
-  robot: null,
-  aramkor: null,
-  vezetek: null,
-  labirintus: null,
-  kabel: null,
-  fenysugar: null,
+  robot,
+  aramkor,
+  vezetek,
+  labirintus,
+  kabel,
+  fenysugar,
   szamzar,
-  szokitalalo: null,
+  szokitalalo,
 };
 
 export function feladvany(id: unknown): Feladvany<unknown> | null {

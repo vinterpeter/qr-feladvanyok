@@ -1,0 +1,73 @@
+/*
+ * Labirintus. A méretek a játéktér container query egységeiből jönnek, így álló és
+ * fekvő helyzetben is görgetés nélkül elfér (KH10). A nyílgombok legalább 48×48 px (KH12).
+ * Fekvőben a térkép balra, a nyilak jobbra; állóban a nyilak a térkép alatt.
+ */
+.lab-doboz {
+  --gomb: clamp(56px, 14cqh, 96px);
+  --res: 10px;
+  --terkep: min(94cqh, calc(94cqw - 3 * var(--gomb) - 2 * var(--res) - 24px));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.lab-terkep {
+  width: var(--terkep);
+  height: var(--terkep);
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.lab-figura { transition: transform 110ms ease-out; }
+
+.lab-nyilak {
+  display: grid;
+  grid-template-columns: repeat(3, var(--gomb));
+  grid-template-rows: repeat(2, var(--gomb));
+  grid-template-areas: '. fel .' 'bal le jobb';
+  gap: var(--res);
+}
+.lab-nyil-fel { grid-area: fel; }
+.lab-nyil-le { grid-area: le; }
+.lab-nyil-bal { grid-area: bal; }
+.lab-nyil-jobb { grid-area: jobb; }
+
+.lab-nyil {
+  width: var(--gomb);
+  height: var(--gomb);
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #1b4f9c;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.lab-nyil:active { background: #143b75; }
+.lab-nyil:focus-visible { outline: 4px solid var(--szin-fokusz); outline-offset: 2px; }
+.lab-nyil-ikon { width: 60%; height: 60%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-figura { transition: none; }
+}
+
+@container (aspect-ratio < 1) {
+  .lab-doboz {
+    --gomb: clamp(56px, 10cqh, 100px);
+    --terkep: min(94cqw, calc(94cqh - 2 * var(--gomb) - var(--res) - 20px));
+    flex-direction: column;
+    gap: 20px;
+  }
+}

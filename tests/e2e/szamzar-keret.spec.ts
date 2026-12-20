@@ -111,9 +111,13 @@ test('ISM-05: a meglepetés a számzár saját előzményét használja és bőv
   for (let i = 1; i < 10; i++) await ujPalya(page, i);
   const elotte = await tarolt(page);
   expect(elotte).toHaveLength(10);
-  await betolt(page, { ut: `${BASE}meglepetes/`, mag: veletlenMag() });
-  const k = await kiadas<Kiadas>(page);
-  expect(k.tipus).toBe('szamzar');
+  // Mind a 8 típus kész, ezért addig nyitjuk a meglepetést, amíg számzárat sorsol.
+  let k: Kiadas | null = null;
+  for (let i = 0; i < 60 && k?.tipus !== 'szamzar'; i++) {
+    await betolt(page, { ut: `${BASE}meglepetes/`, mag: veletlenMag() });
+    k = await kiadas<Kiadas>(page);
+  }
+  if (!k || k.tipus !== 'szamzar') throw new Error('a meglepetés 60 próbából sem adott számzárat');
   expect(elotte).not.toContain(k.ujjlenyomat);
   const utana = await tarolt(page);
   expect(utana).toHaveLength(10);

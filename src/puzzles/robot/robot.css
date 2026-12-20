@@ -1,0 +1,182 @@
+/*
+ * Robotprogramozás. A méretek a játéktér container query egységeiből jönnek,
+ * így álló és fekvő helyzetben is görgetés nélkül elfér (KH10). Fekvőben a rács
+ * bal oldalt, a panel mellette; állóban a rács fölül, a panel alatta.
+ * Érintési célok legalább 48×48 px (KH12).
+ */
+.robot-doboz {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  padding: 2cqh 2cqw;
+}
+
+/* ── Rács ─────────────────────────────────────────────────────────────── */
+.robot-racs {
+  --racs: min(88cqh, 50cqw);
+  position: relative;
+  flex: none;
+  width: var(--racs);
+  height: var(--racs);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  border: 3px solid #5b6472;
+  border-radius: 10px;
+  background: #e8f1fb;
+  overflow: hidden;
+}
+.robot-mezo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #b9c6d6;
+  border-bottom: 2px solid #b9c6d6;
+}
+.robot-mezo:nth-child(5n) { border-right: 0; }
+.robot-mezo:nth-child(n + 21) { border-bottom: 0; }
+.robot-mezo[data-tipus='akadaly'] { background: #d8d2c8; }
+.robot-mezo[data-tipus='cel'] { background: #fff1b8; }
+/* A start mezője: kék belső keret, ide áll vissza a robot. */
+.robot-mezo[data-tipus='start'] { box-shadow: inset 0 0 0 4px #1b4f9c; }
+.robot-kep { width: 72%; height: 72%; display: block; }
+
+.robot-figura {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20%;
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 340ms ease-in-out;
+}
+.robot-test {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.robot-test .robot-kep { width: 80%; height: 80%; }
+.robot-test.utkozik { animation: robot-utkozes 360ms ease-in-out; }
+@keyframes robot-utkozes {
+  0%, 100% { transform: none; }
+  40% { transform: translate(var(--bx, 0), var(--by, 0)); filter: drop-shadow(0 0 6px #c62828); }
+}
+
+/* ── Panel ────────────────────────────────────────────────────────────── */
+.robot-panel {
+  flex: none;
+  width: min(44cqw, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3cqh;
+}
+
+.robot-program {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #f3f5f8;
+  border: 2px solid #5b6472;
+}
+.robot-hely {
+  height: min(9cqh, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 2px dashed #9aa5b4;
+  background: #ffffff;
+  color: #1b4f9c;
+}
+.robot-hely[data-irany] { border-style: solid; border-color: #1b4f9c; }
+.robot-hely[data-aktiv='1'] { background: #ffe08a; border-color: #8a5a00; }
+.robot-hely-ikon { width: 70%; height: 70%; max-width: 40px; max-height: 40px; }
+
+.robot-vezerlok {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Nyílkereszt: fent a „fel”, alatta bal – le – jobb. */
+.robot-nyilak {
+  --nyil: clamp(56px, 12cqh, 84px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--nyil));
+  grid-template-rows: repeat(2, var(--nyil));
+  grid-template-areas: '. fel .' 'bal le jobb';
+  gap: 6px;
+}
+.robot-nyil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #1b4f9c;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.robot-nyil[data-irany='fel'] { grid-area: fel; }
+.robot-nyil[data-irany='le'] { grid-area: le; }
+.robot-nyil[data-irany='bal'] { grid-area: bal; }
+.robot-nyil[data-irany='jobb'] { grid-area: jobb; }
+.robot-nyil:active { background: #143b75; }
+.robot-nyil:focus-visible { outline: 4px solid var(--szin-fokusz); outline-offset: 2px; }
+.robot-nyil-ikon { width: 60%; height: 60%; }
+.robot-doboz[data-tele='1'] .robot-nyil { opacity: 0.45; }
+
+.robot-muveletek {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.robot-muveletek .gomb { justify-content: flex-start; }
+.robot-inditas { background: #1e6b34; }
+.robot-torles { background: #9a3d00; }
+.robot-urites { background: #6b2a8f; }
+
+/* Futás közben minden gomb halvány és hatástalan (B7). */
+.robot-doboz[data-fut='1'] .robot-nyil,
+.robot-doboz[data-fut='1'] .robot-muveletek .gomb { opacity: 0.45; cursor: default; }
+
+/* Mozgáscsökkentés (B5): a robot ugrásszerűen lép, ütközésnél csak villan. */
+@media (prefers-reduced-motion: reduce) {
+  .robot-figura { transition: none; }
+  .robot-test.utkozik { animation: robot-villanas 200ms linear; }
+  @keyframes robot-villanas {
+    0%, 100% { filter: none; }
+    50% { filter: drop-shadow(0 0 6px #c62828); }
+  }
+}
+
+/* ── Álló helyzet: rács fölül, panel alatta, a parancssor egy sorban ───── */
+@container (aspect-ratio < 1) {
+  .robot-doboz { flex-direction: column; gap: 3cqh; }
+  .robot-racs { --racs: min(90cqw, 54cqh); }
+  .robot-panel { width: min(94cqw, 640px); gap: 2.5cqh; }
+  .robot-program { grid-template-columns: repeat(12, 1fr); gap: 4px; padding: 6px; }
+  .robot-hely { height: min(6cqh, 52px); }
+  .robot-vezerlok { justify-content: center; gap: 6cqw; }
+  .robot-nyilak { --nyil: clamp(56px, 8cqh, 80px); }
+}

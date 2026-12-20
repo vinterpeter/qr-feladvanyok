@@ -1,0 +1,73 @@
+/*
+ * Kábelkövetés. Az SVG a játéktér teljes méretére skálázódik (container query
+ * egység), így álló és fekvő helyzetben is görgetés nélkül elfér (KH10).
+ * Az aljzatok találati területe legalább 48×48 px (KH12).
+ */
+.kabel-svg {
+  display: block;
+  width: calc(100cqw - 12px);
+  height: calc(100cqh - 12px);
+  overflow: visible;
+}
+
+/* Dugók */
+.kabel-dugo-test { fill: #5b6472; stroke: #2f3540; stroke-width: 3; }
+.kabel-dugo-nyak { fill: #2f3540; }
+.kabel-dugo.kiemelt .kabel-dugo-test { fill: #d9480f; stroke: #7a2600; stroke-width: 4; }
+.kabel-dugo-csillag { fill: #ffffff; stroke: #7a2600; stroke-width: 2; stroke-linejoin: round; }
+.kabel-dugo-gyuru {
+  fill: none;
+  stroke: #d9480f;
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kabel-lukteto 1.6s ease-in-out infinite;
+}
+@keyframes kabel-lukteto {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 0.35; }
+}
+
+/* Kábelek: egyforma szín (spec), fehér szegéllyel a keresztezések olvashatóságáért. */
+.kabel-szegely,
+.kabel-mag {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.kabel-szegely { stroke: #ffffff; stroke-width: 17; }
+.kabel-mag { stroke: #2f3a4a; stroke-width: 9; transition: stroke 150ms linear; }
+.kabel-mag.villan { animation: kabel-villanas 900ms ease-in-out; }
+.kabel-mag.megoldott { stroke: #1e6b34; stroke-width: 11; }
+@keyframes kabel-villanas {
+  0%, 100% { stroke: #2f3a4a; stroke-width: 9; }
+  20%, 60% { stroke: #e8590c; stroke-width: 13; }
+  40%, 80% { stroke: #ffd43b; stroke-width: 13; }
+}
+
+/* Aljzatok: forma + szín + szám. */
+.kabel-aljzat { cursor: pointer; outline: none; }
+.kabel-talalat { fill: #ffffff; fill-opacity: 0; }
+.kabel-aljzat-nyak { fill: #2f3540; }
+.kabel-aljzat-test { fill: #f4f6f9; stroke: #5b6472; stroke-width: 3; }
+.kabel-aljzat:active .kabel-aljzat-test { fill: #dde3ec; }
+.kabel-aljzat:focus-visible .kabel-aljzat-test { stroke: var(--szin-fokusz); stroke-width: 6; }
+.kabel-aljzat.jo .kabel-aljzat-test { fill: #e3f4e8; stroke: #1e6b34; stroke-width: 6; }
+.kabel-aljzat-ikon { stroke: #1f2430; stroke-width: 2; stroke-linejoin: round; }
+.ikon-kor { fill: #1b4f9c; }
+.ikon-negyzet { fill: #2b8a3e; }
+.ikon-haromszog { fill: #f0b429; }
+.ikon-csillag { fill: #6b2a8f; }
+.ikon-sziv { fill: #c92a2a; }
+.kabel-aljzat-szam {
+  font-size: 28px;
+  font-weight: 800;
+  fill: #1f2430;
+  font-family: inherit;
+}
+
+/* Mozgáscsökkentés (B5): nincs lüktetés, a felvillanás rövid áttűnés. */
+@media (prefers-reduced-motion: reduce) {
+  .kabel-dugo-gyuru { animation: none; }
+  .kabel-mag.villan { animation: none; stroke: #e8590c; stroke-width: 13; }
+}

@@ -1,0 +1,85 @@
+/*
+ * Fénysugár. A tábla és az irány-gombok mérete a játéktér container query
+ * egységeiből jön, így álló és fekvő helyzetben is görgetés nélkül elfér (KH10).
+ * Érintési célok legalább 48×48 px (KH12).
+ */
+.feny-doboz {
+  --feny-gomb: max(56px, min(9cqh, 13cqw));
+  --feny-res: 8px;
+  --feny-koz: 16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--feny-koz);
+}
+
+.feny-tabla {
+  display: block;
+  flex: none;
+  width: min(94cqw, calc(96cqh - 3 * var(--feny-gomb) - 2 * var(--feny-res) - var(--feny-koz)));
+  height: min(94cqw, calc(96cqh - 3 * var(--feny-gomb) - 2 * var(--feny-res) - var(--feny-koz)));
+}
+
+/* Fekvő helyzetben a gombok a tábla mellett vannak. */
+@container (aspect-ratio >= 1) {
+  .feny-doboz {
+    --feny-gomb: max(56px, min(17cqh, 11cqw));
+    flex-direction: row;
+    gap: 4cqw;
+  }
+  .feny-tabla {
+    width: min(94cqh, calc(92cqw - 3 * var(--feny-gomb) - 2 * var(--feny-res)));
+    height: min(94cqh, calc(92cqw - 3 * var(--feny-gomb) - 2 * var(--feny-res)));
+  }
+}
+
+.feny-pad {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, var(--feny-gomb));
+  grid-template-rows: repeat(3, var(--feny-gomb));
+  grid-template-areas:
+    '. fel .'
+    'bal kozep jobb'
+    '. le .';
+  gap: var(--feny-res);
+}
+
+.feny-irany {
+  width: 100%;
+  height: 100%;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #1b4f9c;
+  color: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 120ms linear;
+}
+.feny-irany:active { background: #143b75; }
+.feny-irany:focus-visible { outline: 4px solid var(--szin-fokusz); outline-offset: 3px; }
+.feny-fel { grid-area: fel; }
+.feny-le { grid-area: le; }
+.feny-bal { grid-area: bal; }
+.feny-jobb { grid-area: jobb; }
+.feny-pad-kozep { grid-area: kozep; display: flex; align-items: center; justify-content: center; }
+.feny-nyil { width: 60%; height: 60%; }
+
+/* Csúszás közben a gombok hatástalanok (B7): halványítva. */
+.feny-doboz[data-csuszik] .feny-irany { opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .feny-irany { transition: none; }
+}
