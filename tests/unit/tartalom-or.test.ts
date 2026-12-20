@@ -36,6 +36,9 @@ function repo(fajlok: Record<string, string>, opciok: { tiltolista?: string[] } 
   return m;
 }
 
+// A CI-gépen nincs globális git-azonosság, ezért minden commitot író hívás magával hozza.
+const AZONOSSAG = ['-c', 'user.name=vinterpeter', '-c', `user.email=${NOREPLY}`];
+
 function commit(m: string, uzenet: string, email = NOREPLY) {
   execFileSync('git', ['add', '-A'], { cwd: m });
   execFileSync('git', ['-c', `user.name=vinterpeter`, '-c', `user.email=${email}`, 'commit', '-q', '-m', uzenet], { cwd: m });
@@ -234,7 +237,7 @@ describe('tartalom-őr – az 1. kódreview reprodukciói (B1–B9)', () => {
     execFileSync('git', ['checkout', '-q', 'main'], { cwd: m });
     writeFileSync(join(m, 'src/c.ts'), 'export const c = 1;\n');
     commit(m, 'fő');
-    execFileSync('git', ['merge', '-q', '--no-ff', '--no-commit', 'ag'], { cwd: m });
+    execFileSync('git', [...AZONOSSAG, 'merge', '-q', '--no-ff', '--no-commit', 'ag'], { cwd: m });
     writeFileSync(join(m, 'src/m.ts'), `const p = '${ABSZ_MAC}';\n`);
     commit(m, 'merge');
     expect(futtat(m, '--git', 'HEAD~1..HEAD').kod).toBe(1);
@@ -284,10 +287,10 @@ describe('tartalom-őr – a 2. kódreview reprodukciói (D1–D6)', () => {
     const m = repo({ 'src/a.ts': 'export {};\n' }, { tiltolista: [TILTOTT] });
     commit(m, 'Váz');
     const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: m, input: `${TILTOTT}\n` }).toString().trim();
-    execFileSync('git', ['tag', '-a', '-m', 'ok', 'blobtag', blob], { cwd: m });
+    execFileSync('git', [...AZONOSSAG, 'tag', '-a', '-m', 'ok', 'blobtag', blob], { cwd: m });
     expect(futtat(m, '--git', execFileSync('git', ['rev-parse', 'blobtag'], { cwd: m }).toString().trim()).kod).not.toBe(0);
-    execFileSync('git', ['tag', '-a', '-m', `${TILTOTT}`, 'belso', 'main'], { cwd: m });
-    execFileSync('git', ['tag', '-a', '-m', 'ok', 'kulso', 'belso'], { cwd: m });
+    execFileSync('git', [...AZONOSSAG, 'tag', '-a', '-m', `${TILTOTT}`, 'belso', 'main'], { cwd: m });
+    execFileSync('git', [...AZONOSSAG, 'tag', '-a', '-m', 'ok', 'kulso', 'belso'], { cwd: m });
     expect(futtat(m, '--git', execFileSync('git', ['rev-parse', 'kulso'], { cwd: m }).toString().trim()).kod).toBe(1);
   });
 
