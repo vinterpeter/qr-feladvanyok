@@ -37,6 +37,7 @@ describe('kontraszt-tokenek (KH12, TC-ELR-04)', () => {
     ['--szin-gomb-szoveg', '--szin-gomb-uj'],
     ['--szin-gomb-szoveg', '--szin-gomb-ujra'],
     ['--szin-gomb-szoveg', '--szin-gomb-hang'],
+    ['--szin-gomb-szoveg', '--szin-gomb-masik'],
     ['--szin-jutalom-szoveg', '--szin-jutalom-hatter'],
     ['--szin-keret', '--szin-jatekter'],
     ['--szin-fokusz', '--szin-hatter'],

@@ -74,6 +74,8 @@ export interface KeretOpciok {
   forras: (v: Vel) => Feladvany<unknown>;
   elozmeny?: Elozmeny;
   felolvaso?: Felolvaso;
+  /** Ha megadott, „Másik játék” gomb jelenik meg az „Új pálya” mellett; kattintásra ez fut. */
+  masikJatek?: () => void;
 }
 
 export interface KeretKezelo {
@@ -108,7 +110,12 @@ export function inditKeret(gyoker: HTMLElement, o: KeretOpciok): KeretKezelo {
   const hangGomb = gomb('gomb-hang', 'Hallgasd', 'hangszoro');
   hangGomb.hidden = true;
   const ujGomb = gomb('gomb-uj', 'Új pálya', 'kever');
-  fejlec.append(utasitas, hangGomb, ujGomb);
+  const fejlecGombok = document.createElement('div');
+  fejlecGombok.className = 'fejlec-gombok';
+  fejlecGombok.append(hangGomb, ujGomb);
+  const masikGomb = o.masikJatek ? gomb('gomb-masik', 'Másik játék', 'kocka') : null;
+  if (masikGomb) fejlecGombok.append(masikGomb);
+  fejlec.append(utasitas, fejlecGombok);
 
   const palyaTer = document.createElement('div');
   palyaTer.className = 'palya';
@@ -273,6 +280,13 @@ export function inditKeret(gyoker: HTMLElement, o: KeretOpciok): KeretKezelo {
     utolsoUj = most;
     felolvaso.leallit();
     ujPalya();
+  });
+  masikGomb?.addEventListener('click', () => {
+    const most = performance.now();
+    if (most - utolsoUj < UJ_PALYA_VEDELEM_MS) return;
+    utolsoUj = most;
+    felolvaso.leallit();
+    o.masikJatek?.();
   });
   ujraGomb.addEventListener('click', () => {
     if (zarolt) return;

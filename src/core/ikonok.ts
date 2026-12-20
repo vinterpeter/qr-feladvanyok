@@ -8,6 +8,11 @@ const NS = 'http://www.w3.org/2000/svg';
 const UTAK = {
   /** „Új pálya”: keverés, két keresztező nyíl. */
   kever: ['M3 7h4l10 10h4', 'M3 17h4l10-10h4', 'M18 4l3 3-3 3', 'M18 14l3 3-3 3'],
+  /** „Másik játék”: dobókocka öt pöttyel. */
+  kocka: [
+    'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z',
+    'M8 8h.01', 'M16 8h.01', 'M12 12h.01', 'M8 16h.01', 'M16 16h.01',
+  ],
   /** „Újra”: visszafelé forduló nyíl. */
   vissza: ['M4 4v6h6', 'M5.6 15a8 8 0 1 0 1.9-8.3L4 10'],
   /** Felolvasás: hangszóró hanghullámokkal. */
