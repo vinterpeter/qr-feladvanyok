@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 // iPad mini nézetek (tesztesetek, Közös megállapodások): álló 744×1000,
 // fekvő 1133×640, érintés bekapcsolva, WebKit.
+// A port felülírható (QRF_PORT), hogy két worktree preview-ja ne ütközzön.
+const port = Number(process.env.QRF_PORT ?? 4318);
+
 const ipadMini = {
   ...devices['iPad Mini'],
   viewport: { width: 744, height: 1000 },
@@ -16,7 +19,7 @@ export default defineConfig({
   retries: 0,
   reporter: process.env.CI ? 'list' : [['list']],
   use: {
-    baseURL: 'http://localhost:4318/qr-feladvanyok/',
+    baseURL: `http://localhost:${port}/qr-feladvanyok/`,
     trace: 'retain-on-failure',
   },
   projects: [
@@ -27,8 +30,8 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npm run build && npx vite preview --port 4318 --strictPort',
-      url: 'http://localhost:4318/qr-feladvanyok/',
+      command: `npm run build && npx vite preview --port ${port} --strictPort`,
+      url: `http://localhost:${port}/qr-feladvanyok/`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },

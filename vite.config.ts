@@ -11,6 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         fooldal: resolve(import.meta.dirname, 'index.html'),
+        szamzar: resolve(import.meta.dirname, 'szamzar/index.html'),
       },
     },
   },
