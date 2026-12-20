@@ -1,0 +1,48 @@
+@import './tokenek.css';
+
+/* Főoldal, licencoldal, nyomtatóoldal-hely: felnőtteknek, egyszerű olvasható lap. */
+body.fooldal {
+  margin: 0;
+  background: var(--szin-hatter);
+  color: var(--szin-szoveg);
+  font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.fooldal main, .fooldal .lablec {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.fooldal h1 { font-size: 32px; margin: 0 0 12px; }
+.fooldal h2 { font-size: 22px; margin: 28px 0 8px; }
+.fooldal a { color: var(--szin-fokusz); }
+.hivatkozasok {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.hivatkozasok a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 3px solid var(--szin-keret);
+  border-radius: 14px;
+  background: var(--szin-jatekter);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.keszul { color: var(--szin-keret); font-size: 16px; }
+.lablec {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+.licencek code { font-size: 16px; }

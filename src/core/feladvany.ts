@@ -1,18 +1,22 @@
 /**
- * A Feladvany interfész (terv 3.). A nyilvántartás (9 cím → modul) az U1b-ben
- * kerül ide, statikus importokkal.
+ * A Feladvany interfész (terv 3.). A nyilvántartás (cím → modul) a
+ * `nyilvantartas.ts`-ben van, mert a feladványok ezt a fájlt importálják.
  */
 import type { GeneraloForras } from './general';
 
-export type FeladvanyId =
-  | 'robot'
-  | 'aramkor'
-  | 'vezetek'
-  | 'labirintus'
-  | 'kabel'
-  | 'fenysugar'
-  | 'szamzar'
-  | 'szokitalalo';
+/** A nyolc rögzített feladványcím, a főoldal és a nyomtatóoldal sorrendjében (M2). */
+export const FELADVANY_IDK = [
+  'robot',
+  'aramkor',
+  'vezetek',
+  'labirintus',
+  'kabel',
+  'fenysugar',
+  'szamzar',
+  'szokitalalo',
+] as const;
+
+export type FeladvanyId = (typeof FELADVANY_IDK)[number];
 
 /** Futó animáció, amelyet az „Új pálya” megszakít. */
 export interface AnimacioKezelo {

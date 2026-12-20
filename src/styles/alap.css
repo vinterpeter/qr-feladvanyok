@@ -156,3 +156,16 @@ html.feladvanyoldal body {
   .jutalom-tabla.indul { animation: jutalom-attunes 200ms linear both; }
   @keyframes jutalom-attunes { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* ── Ideiglenes: még nem bekötött feladvány (U1b) ─────────────────────────── */
+.keszul-lap {
+  height: var(--nezet-magassag, 100dvh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.keszul-lap h1 { font-size: 36px; margin: 0 0 12px; }
+.keszul-lap p { font-size: 28px; margin: 0; }

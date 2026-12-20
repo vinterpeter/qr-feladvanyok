@@ -5,8 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>QR-feladványok</title>
   </head>
-  <body>
-    <!-- A főoldalt az U1b építi ki (9 hivatkozás, nyomtatás, tippek, licencek). -->
-    <main><h1>QR-feladványok</h1></main>
+  <body class="fooldal">
+    <main>
+      <h1>QR-feladványok</h1>
+      <p class="bevezeto">Rövid logikai játékok 2. osztályosoknak. Nyomtasd ki a kártyákat, rejtsd el őket, és a gyerekek a tablettel beolvassák.</p>
+      <nav aria-label="Feladványok">
+        <ul class="hivatkozasok" id="hivatkozasok"></ul>
+      </nav>
+      <p><a class="nyomtatas-hiv" href="./nyomtatas/">QR-kártyák nyomtatása</a></p>
+      <section class="tippek" aria-label="Tippek felnőtteknek">
+        <h2>Tippek felnőtteknek</h2>
+        <p data-tipp="iranyitott">Kapcsold be az Irányított hozzáférést (Beállítások › Kisegítő lehetőségek › Irányított hozzáférés), hogy a gyerek ne tudjon kilépni a Safariból.</p>
+        <p data-tipp="hang" hidden>Ezen az eszközön nincs magyar felolvasó hang. Bekapcsolás: Beállítások › Kisegítő lehetőségek › Felolvasott tartalom › Hangok › Magyar.</p>
+      </section>
+    </main>
+    <footer class="lablec">
+      <a href="./licencek/">Licencek és forrásmegjelölések</a>
+      <span>Változat: <span id="build">dev</span></span>
+    </footer>
+    <script type="module" src="/src/pages/fooldal.ts"></script>
   </body>
 </html>
