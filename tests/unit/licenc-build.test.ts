@@ -17,6 +17,17 @@ describe('licencoldal forrása (TC-LIC-01, KH16)', () => {
     const md = readFileSync(resolve(gyoker, 'HARMADIK-FELEK.md'), 'utf8');
     for (const nev of Object.keys(pkg.dependencies ?? {})) expect(md, nev).toContain(nev);
   });
+
+  it('TC-LIC-01 teljes alakja: jsqr, qrcode-generator, @twemoji/svg licenccel, Twemoji CC-BY 4.0', () => {
+    const md = readFileSync(resolve(gyoker, 'HARMADIK-FELEK.md'), 'utf8');
+    const szakasz = (cim: string) => md.split(/^### /m).find((s) => s.startsWith(cim)) ?? '';
+    expect(szakasz('qrcode-generator')).toMatch(/Licenc: MIT/);
+    expect(szakasz('jsqr')).toMatch(/Apache License 2\.0/);
+    expect(szakasz('Twemoji')).toMatch(/CC-BY 4\.0/);
+    expect(szakasz('Twemoji')).toContain('@twemoji/svg');
+    expect(szakasz('Twemoji')).toMatch(/Twitter, Inc\./);
+    expect(readFileSync(resolve(gyoker, 'LICENSE'), 'utf8')).toMatch(/Copyright \(c\) \d{4} vinterpeter/);
+  });
 });
 
 describe('md → html', () => {

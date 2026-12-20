@@ -1,0 +1,120 @@
+# Build, teszt, kirakás GitHub Pages-re és füstpróba (terv 7., KH18, KH19).
+name: pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      proba_hiba:
+        description: 'Szándékos tesztbukás (KH18 bizonyíték): a kirakás elmarad'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A main-futások lánca (test → deploy → füstpróba) sorban fut, a köztes várakozót a
+# legújabb váltja; a PR-ok külön csoportban, egymást megszakítva.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'pages-main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Commit-cím-őr (PR-ban blokkol, main-en figyelmeztet)
+        env:
+          ESEMENY: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$ESEMENY" = "pull_request" ]; then
+            node scripts/commit-cim-or.mjs --blokkol "$BASE_SHA..$HEAD_SHA"
+          else
+            node scripts/commit-cim-or.mjs --figyelmeztet HEAD
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint:tartalom
+
+      - name: Egységtesztek
+        env:
+          QRF_PROBA_HIBA: ${{ inputs.proba_hiba == true && '1' || '' }}
+        run: npm test
+
+      - name: Lassú generátortesztek (CI-korlát 1000 ms)
+        run: npm run test:lassu
+
+      - run: npm run build
+
+      - run: npx playwright install --with-deps webkit chromium
+
+      - name: E2E (vite preview a dist-en)
+        run: npm run test:e2e
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 7
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.kirakas.outputs.page_url }}
+    steps:
+      - name: Még a main csúcsa? (csak az első próbálkozásnál, hogy a visszaállító újrafuttatás működjön)
+        id: friss
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          PROBALKOZAS: ${{ github.run_attempt }}
+        run: |
+          if [ "$PROBALKOZAS" != "1" ]; then echo "elavult=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          csucs=$(git ls-remote "https://github.com/$REPO" refs/heads/main | cut -f1)
+          if [ "$csucs" = "$SHA" ]; then
+            echo "elavult=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Elavult futás: a main csúcsa már $csucs, a kirakás és a füstpróba elmarad."
+            echo "elavult=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Kirakás
+        id: kirakas
+        if: steps.friss.outputs.elavult == '0'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - if: steps.friss.outputs.elavult == '0'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+
+      - if: steps.friss.outputs.elavult == '0'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Füstpróba a kirakott címen (KH19)
+        if: steps.friss.outputs.elavult == '0'
+        env:
+          ELVART_BUILD: ${{ github.sha }}
+        run: node scripts/fustproba.mjs

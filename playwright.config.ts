@@ -26,6 +26,13 @@ export default defineConfig({
     {
       name: 'webkit-ipad-mini',
       use: { ...ipadMini, browserName: 'webkit' },
+      testIgnore: /nyomtatas\.spec\.ts/,
+    },
+    {
+      // Nyomtatás (terv 9.): PDF és QR-dekódolás csak Chromiumban (Mac Chrome a célnyomtató).
+      name: 'chromium-nyomtatas',
+      use: { ...devices['Desktop Chrome'], deviceScaleFactor: 2 },
+      testMatch: /nyomtatas\.spec\.ts/,
     },
   ],
   webServer: [

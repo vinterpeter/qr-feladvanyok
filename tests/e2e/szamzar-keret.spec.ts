@@ -1,6 +1,6 @@
 /**
  * Az U1b-ből kimaradt, játszható feladványt igénylő esetek a számzáron, a fő build
- * preview-ján (U1c, a „Péter eltérése” szerint csak az olcsók): nyilvántartás és
+ * preview-ján (U1c, a gyorsított menet szerint csak az olcsók): nyilvántartás és
  * meglepetés, TC-CIM-09, 13, TC-ISM-02, 03, 05, D7 tesztkapocs.
  */
 import type { Page } from '@playwright/test';

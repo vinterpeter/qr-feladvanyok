@@ -1,0 +1,89 @@
+@import './fooldal.css';
+
+/*
+ * Nyomtatóoldal (terv 5.): A4, 10 mm margó, 3×3 kártya. A rács magassága
+ * 3 × 80 mm = 240 mm a 277 mm-es nyomtatható magasságból (≥ 10 % tartalék).
+ * A QR oldala a csendes zónával együtt 54 mm; a 33 modulos jelnél a jel maga
+ * 33/41 × 54 ≈ 43,5 mm ≥ 40 mm (TC-NYOM-05).
+ */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+.nyomtatas-fej {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.nyomtatas-gomb {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--szin-gomb-uj);
+  color: var(--szin-gomb-szoveg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kartyalap {
+  display: grid;
+  grid-template-columns: repeat(3, 60mm);
+  grid-auto-rows: 80mm;
+  justify-content: center;
+  gap: 0;
+  margin: 16px auto;
+  background: #ffffff;
+  color: #000000;
+}
+.kartya {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3mm 2mm;
+  /* Vágóvonal: a kártya szaggatott kerete; a QR csendes zónájába nem lóg. */
+  border: 0.3mm dashed #555555;
+  break-inside: avoid;
+}
+.kartya-fej {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5mm;
+}
+.kartya-ikon {
+  width: 12mm;
+  height: 12mm;
+}
+.kartya-nev {
+  font-size: 5mm;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+.qr {
+  display: block;
+  width: 54mm;
+  height: 54mm;
+}
+
+@media print {
+  body.fooldal {
+    background: #ffffff;
+  }
+  .fooldal main {
+    max-width: none;
+    padding: 0;
+  }
+  .csak-kepernyo {
+    display: none !important;
+  }
+  .kartyalap {
+    margin: 0 auto;
+  }
+}

@@ -22,11 +22,13 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "jsqr": "1.4.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@twemoji/svg": "15.0.0"
+    "@twemoji/svg": "15.0.0",
+    "qrcode-generator": "2.0.4"
   }
 }

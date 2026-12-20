@@ -1,0 +1,8 @@
+# A GitHub Actions SHA-rögzítéseinek frissítése havonta (terv 7.); a PR-ok a
+# tulajdonos jóváhagyásával mennek be.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

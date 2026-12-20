@@ -4,14 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>QR-kártyák nyomtatása – QR-feladványok</title>
-    <link rel="stylesheet" href="/src/styles/fooldal.css" />
   </head>
   <body class="fooldal">
     <main>
-      <h1>QR-kártyák nyomtatása</h1>
-      <!-- A kártyalapot (9 QR-kártya, A4) az U1c építi ide. -->
-      <p>A kártyalap hamarosan elkészül.</p>
-      <p><a href="../">Vissza a főoldalra</a></p>
+      <div class="nyomtatas-fej csak-kepernyo">
+        <h1>QR-kártyák nyomtatása</h1>
+        <button type="button" class="nyomtatas-gomb" id="nyomtat">Nyomtatás</button>
+      </div>
+      <p class="csak-kepernyo">Egy A4-es lap, 9 kártya. Nyomtatás után vágd szét a szaggatott vonalak mentén.</p>
+      <div class="kartyalap" id="kartyalap"></div>
+      <p class="csak-kepernyo"><a href="../">Vissza a főoldalra</a></p>
     </main>
+    <script type="module" src="/src/pages/nyomtatas.ts"></script>
   </body>
 </html>
